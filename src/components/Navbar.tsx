@@ -80,7 +80,7 @@ export function Navbar() {
             whileHover={{ scale: 1.02 }}
           >
             <img
-              src="/favicon.png"
+              src="/favicon.svg"
               alt="Shreejan Prajapati logo"
               className="w-8 h-8 object-contain rounded-md"
             />

@@ -15,7 +15,7 @@ export function Footer() {
             whileHover={{ scale: 1.02 }}
           >
             <img
-              src="/favicon.png"
+              src="/favicon.svg"
               alt="Shreejan Prajapati logo"
               className="w-7 h-7 object-contain rounded-md"
             />
