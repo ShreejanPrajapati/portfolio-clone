@@ -26,7 +26,10 @@ export function Projects() {
 
   useEffect(() => {
     let active = true;
-    fetch("https://api.github.com/users/ShreejanPrajapati/repos?sort=updated&per_page=18")
+    fetch(
+      "https://api.github.com/users/ShreejanPrajapati/repos?sort=pushed&per_page=100",
+      { cache: "no-store" }
+    )
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch GitHub repositories");
         return res.json();
