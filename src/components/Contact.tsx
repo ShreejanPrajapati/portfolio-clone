@@ -44,7 +44,7 @@ const inquiryTypes = [
 
 export const socialLinks = [
   { name: "YouTube", icon: Youtube, url: "https://www.youtube.com/@newa-pasa" },
-  { name: "GitHub", icon: Github, url: "https://github.com/newapasa" },
+  { name: "GitHub", icon: Github, url: "https://github.com/ShreejanPrajapati" },
   {
     name: "LinkedIn",
     icon: Linkedin,

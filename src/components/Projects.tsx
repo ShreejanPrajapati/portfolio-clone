@@ -26,7 +26,7 @@ export function Projects() {
 
   useEffect(() => {
     let active = true;
-    fetch("https://api.github.com/users/newapasa/repos?sort=updated&per_page=18")
+    fetch("https://api.github.com/users/ShreejanPrajapati/repos?sort=updated&per_page=18")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch GitHub repositories");
         return res.json();
@@ -82,12 +82,12 @@ export function Projects() {
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Open-source repositories and web applications from{" "}
               <a
-                href="https://github.com/newapasa"
+                href="https://github.com/ShreejanPrajapati"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline font-medium"
               >
-                github.com/newapasa
+                github.com/ShreejanPrajapati
               </a>
               .
             </p>
@@ -135,7 +135,7 @@ export function Projects() {
               <p className="text-muted-foreground mb-4">{error}</p>
               <Button variant="outline" asChild>
                 <a
-                  href="https://github.com/newapasa"
+                  href="https://github.com/ShreejanPrajapati"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -246,7 +246,7 @@ export function Projects() {
               <div className="text-center mt-12">
                 <Button variant="outline" size="lg" className="gap-2" asChild>
                   <a
-                    href="https://github.com/newapasa"
+                    href="https://github.com/ShreejanPrajapati"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
