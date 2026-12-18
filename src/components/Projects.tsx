@@ -148,7 +148,7 @@ export function Projects() {
           {!loading && !error && (
             <>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredRepos.map((repo, idx) => (
+                {filteredRepos.slice(0, 6).map((repo, idx) => (
                   <motion.div
                     key={repo.id}
                     initial={{ opacity: 0, y: 24 }}
@@ -246,12 +246,12 @@ export function Projects() {
               <div className="text-center mt-12">
                 <Button variant="outline" size="lg" className="gap-2" asChild>
                   <a
-                    href="https://github.com/newapasa?tab=repositories"
+                    href="https://github.com/newapasa"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <Github className="w-5 h-5" />
-                    View All Repositories on GitHub
+                    View More
                   </a>
                 </Button>
               </div>
