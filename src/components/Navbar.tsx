@@ -76,10 +76,17 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           <motion.a
             href="#home"
-            className="font-display text-2xl md:text-3xl font-semibold text-foreground"
+            className="flex items-center gap-2 font-display text-2xl md:text-3xl font-semibold text-foreground"
             whileHover={{ scale: 1.02 }}
           >
-            Shreejan<span className="text-primary">.</span>
+            <img
+              src="/favicon.png"
+              alt="Shreejan Prajapati logo"
+              className="w-8 h-8 object-contain rounded-md"
+            />
+            <span>
+              Shreejan<span className="text-primary">.</span>
+            </span>
           </motion.a>
 
           <div className="hidden md:flex items-center gap-8">

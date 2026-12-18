@@ -11,10 +11,17 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <motion.a
             href="#home"
-            className="font-display text-xl font-semibold text-foreground"
+            className="flex items-center gap-2 font-display text-xl font-semibold text-foreground"
             whileHover={{ scale: 1.02 }}
           >
-            Shreejan<span className="text-primary">.</span>
+            <img
+              src="/favicon.png"
+              alt="Shreejan Prajapati logo"
+              className="w-7 h-7 object-contain rounded-md"
+            />
+            <span>
+              Shreejan<span className="text-primary">.</span>
+            </span>
           </motion.a>
 
           <div className="flex items-center gap-3">
