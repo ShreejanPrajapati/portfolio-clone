@@ -15,6 +15,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
+const SUPABASE_URL = "https://hxdvbrbwdmgtmlvnceco.supabase.co";
+const SUPABASE_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4ZHZicmJ3ZG1ndG1sdm5jZWNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg4MzE5NjIsImV4cCI6MjA4NDQwNzk2Mn0.s9MZS3BbaAnaKACNeRIFkJK4FF_v_fy-JTw8TKpN2io";
+
 export function TikTokIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -71,11 +75,69 @@ export function Contact() {
   });
   const [submitting, setSubmitting] = useState(false);
 
+  const selectedInquiryLabel =
+    inquiryTypes.find((t) => t.id === form.inquiryType)?.label ??
+    "Development Project";
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+
+    if (!name || !email || !message) {
+      toast({
+        title: "Missing required fields",
+        description: "Please fill in your name, email address, and message.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      const dbRes = await fetch(`${SUPABASE_URL}/rest/v1/contact_submissions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          inquiry_type: form.inquiryType,
+          message,
+        }),
+      });
+
+      if (!dbRes.ok) {
+        throw new Error("Failed to save contact submission");
+      }
+
+      const emailRes = await fetch(
+        `${SUPABASE_URL}/functions/v1/send-contact-email`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            inquiryType: form.inquiryType,
+            message,
+          }),
+        }
+      );
+
+      if (!emailRes.ok) {
+        throw new Error("Failed to send contact email");
+      }
+
       toast({
         title: "Message sent!",
         description: "Thank you for reaching out. I'll get back to you soon.",
@@ -86,7 +148,8 @@ export function Contact() {
         inquiryType: "development",
         message: "",
       });
-    } catch {
+    } catch (err) {
+      console.error("Submission error:", err);
       toast({
         title: "Error",
         description: "Failed to send message. Please try again.",
@@ -117,15 +180,18 @@ export function Contact() {
                 Whether you need a custom WordPress theme, a React application, brand collaboration, or event coverage, I'd love to hear from you. Let's create something meaningful together.
               </p>
 
-              <div className="space-y-4 mb-10">
+              <div className="space-y-4 mb-10" role="radiogroup" aria-label="Inquiry type">
                 {inquiryTypes.map((item) => {
                   const selected = form.inquiryType === item.id;
                   return (
-                    <motion.div
+                    <motion.button
                       key={item.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
                       whileHover={{ x: 5 }}
                       onClick={() => setForm({ ...form, inquiryType: item.id })}
-                      className={`flex items-center gap-4 p-4 rounded-lg border transition-all cursor-pointer ${
+                      className={`w-full text-left flex items-center gap-4 p-4 rounded-lg border transition-all cursor-pointer ${
                         selected
                           ? "bg-primary/10 border-primary"
                           : "bg-card border-border hover:border-primary/50"
@@ -151,7 +217,7 @@ export function Contact() {
                       >
                         {item.label}
                       </span>
-                    </motion.div>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -188,12 +254,19 @@ export function Contact() {
                 className="bg-card p-8 rounded-2xl border border-border"
               >
                 <div className="space-y-6">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground pb-3 border-b border-border">
+                    <span>Inquiry Type</span>
+                    <span className="font-medium text-primary">
+                      {selectedInquiryLabel}
+                    </span>
+                  </div>
+
                   <div>
                     <label
                       htmlFor="name"
                       className="block text-sm font-medium text-foreground mb-2"
                     >
-                      Your Name
+                      Your Name <span className="text-destructive">*</span>
                     </label>
                     <Input
                       id="name"
@@ -211,7 +284,7 @@ export function Contact() {
                       htmlFor="email"
                       className="block text-sm font-medium text-foreground mb-2"
                     >
-                      Email Address
+                      Email Address <span className="text-destructive">*</span>
                     </label>
                     <Input
                       id="email"
@@ -229,7 +302,7 @@ export function Contact() {
                       htmlFor="message"
                       className="block text-sm font-medium text-foreground mb-2"
                     >
-                      Your Message
+                      Your Message <span className="text-destructive">*</span>
                     </label>
                     <Textarea
                       id="message"
