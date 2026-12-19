@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { ToastProvider } from "@/hooks/use-toast";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
+      <Analytics />
     </ToastProvider>
   );
 }
